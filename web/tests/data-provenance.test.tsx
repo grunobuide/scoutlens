@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -216,6 +217,59 @@ describe("scoutlens-9a3.3 data provenance presentation", () => {
       <ProviderBoundary manifest={manifest} research={research} competitions={competitions} />,
     );
     expect(html).toContain(`href="/science"`);
+  });
+
+  // `scoutlens-jtt.25` (D078): StatsBomb's User Agreement (clause 1.4) asks for
+  // its logo on published analysis. The git blob id of
+  // `img/SB - Icon Lockup - Colour positive.png` in StatsBomb's open-data
+  // repository, as its contents API reported it on 2026-12-01.
+  const STATSBOMB_LOGO_BLOB = "fc75fa646cba5d0fa9dfcf8b183646b5fe32d8cc";
+
+  it("stores StatsBomb's logo exactly as StatsBomb publishes it", () => {
+    const bytes = readFileSync(resolve("src", "assets", "attribution", "statsbomb-logo.png"));
+    const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+    expect(blob).toBe(STATSBOMB_LOGO_BLOB);
+  });
+
+  it("credits the replication with StatsBomb's logo in the boundary and the drawer", async () => {
+    const manifest = await loadManifest();
+    const research = await loadResearch();
+    const competitions = await loadCompetitions(manifest);
+    const boundary = renderToStaticMarkup(
+      <ProviderBoundary manifest={manifest} research={research} competitions={competitions} />,
+    );
+    const drawer = renderToStaticMarkup(<ProvenanceDrawer story={await loadShowcaseStory()} />);
+
+    for (const html of [boundary, drawer]) {
+      const images = html.match(/<img [^>]*>/g) ?? [];
+      expect(images).toHaveLength(1);
+      const [logo] = images;
+      expect(logo).toContain(`alt="StatsBomb"`);
+      // The site's own copy, at the file's own size; nothing hotlinked.
+      expect(logo).toContain(`src="/_next/static/media/statsbomb-logo.png"`);
+      expect(logo).toContain(`width="5885"`);
+      expect(logo).toContain(`height="943"`);
+      expect(logo).toContain(`loading="lazy"`);
+    }
+    // The logo sits in the replication card, not beside the primary evidence.
+    expect(boundary.indexOf("<img")).toBeGreaterThan(boundary.indexOf("provider-boundary__card--replication"));
+    // The CSS text badge it replaces is gone.
+    expect(drawer).not.toContain("source-mark--statsbomb");
+
+    // With no StatsBomb experiment there is no replication to credit. (The
+    // contract types the list as at least eight experiments; this test only
+    // needs the provider check to see none.)
+    const wyscoutOnly = {
+      ...research,
+      experiments: research.experiments.filter(
+        (experiment) => experiment.provider !== "statsbomb_open_data",
+      ) as typeof research.experiments,
+    };
+    expect(
+      renderToStaticMarkup(
+        <ProviderBoundary manifest={manifest} research={wyscoutOnly} competitions={competitions} />,
+      ),
+    ).not.toContain("<img");
   });
 
   it("renders the provenance drawer from the artifacts, provider name included", async () => {

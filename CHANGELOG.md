@@ -32,6 +32,15 @@ the thesis and its boundary are rendered verbatim and adjacent (`D066`).
 - **A LinkedIn link** closes `/case-study/`, before the provider boundary. It
   is the site's only personal link, and no email is published (`D077`,
   `scoutlens-rdz.29`).
+- **StatsBomb's logo** credits the replication on every route, in the
+  provider boundary, and replaces the text badge on the landing's StatsBomb
+  source card. The StatsBomb Public Data User Agreement asks for it on
+  published analysis. It is StatsBomb's own file, unmodified and served from
+  this site (`D078`, `scoutlens-jtt.25`).
+- **A StatsBomb section in `DATA_LICENSES.md`**: what the agreement forbids
+  and requires, clause by clause, and what the project does about each. The
+  file was linked as the whole data boundary but named only the Wyscout
+  dataset (`scoutlens-jtt.25`).
 
 ### Changed
 

@@ -616,14 +616,15 @@
   color: var(--ink-600);
 }
 
-.source-mark--statsbomb {
-  display: inline-block;
-  padding: 0.35rem 0.55rem;
-  background: #a80f4d;
-  color: #fff;
-  font-size: 0.78rem;
-  letter-spacing: -0.01em;
-  text-transform: none;
+/* `scoutlens-jtt.25` (D078): StatsBomb's logo, set by width so the file's own
+   aspect ratio decides the height. Nothing here crops, tints or recolours it,
+   and it sits on the light card and drawer backgrounds it was drawn for. */
+.attribution-logo {
+  display: block;
+  width: 11rem;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 0.9rem;
 }
 
 /* `scoutlens-rdz.11`: no `overflow: hidden`. The summary spans the drawer

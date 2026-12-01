@@ -589,6 +589,17 @@ const PER_ENTITY_STATSBOMB = [
   /\/matches\/\d+\/\d+\.json/i,
 ];
 
+/** `scoutlens-jtt.25` (D078): the one StatsBomb file a page may load is
+ *  StatsBomb's logo, which the User Agreement (clause 1.4) requires on
+ *  published analysis. It is this site's own copy of an image, not data, so it
+ *  must come from the page's own origin. */
+const STATSBOMB_LOGO = /^\/_next\/static\/media\/statsbomb-logo\.[\w-]+\.png$/;
+
+function isOwnStatsBombLogo(url: string, pageUrl: string): boolean {
+  const resolved = new URL(url, pageUrl);
+  return resolved.origin === new URL(pageUrl).origin && STATSBOMB_LOGO.test(resolved.pathname);
+}
+
 test("no route links, loads or keys anything per-player from StatsBomb", async ({ page, request }) => {
   // `scoutlens-9a3.22`.
   const research = await fetchArtifact<ResearchSummary>(request, "research-summary.json");
@@ -619,12 +630,14 @@ test("no route links, loads or keys anything per-player from StatsBomb", async (
       ),
     );
 
-    const unexpected = references.filter((url) => /statsbomb/i.test(url) && !allowed.has(url));
+    const unexpected = references.filter(
+      (url) => /statsbomb/i.test(url) && !allowed.has(url) && !isOwnStatsBombLogo(url, page.url()),
+    );
     expect(unexpected, `${route} links StatsBomb beyond the aggregate allowlist`).toEqual([]);
     const perEntity = references.filter((url) => PER_ENTITY_STATSBOMB.some((pattern) => pattern.test(url)));
     expect(perEntity, `${route} links a per-match or raw StatsBomb file`).toEqual([]);
     expect(
-      requested.filter((url) => /statsbomb/i.test(url)),
+      requested.filter((url) => /statsbomb/i.test(url) && !isOwnStatsBombLogo(url, page.url())),
       `${route} loads something from or about StatsBomb`,
     ).toEqual([]);
 

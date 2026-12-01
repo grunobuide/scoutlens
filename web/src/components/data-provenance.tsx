@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import statsbombLogo from "@/assets/attribution/statsbomb-logo.png";
 import {
   BENCHMARK_PURPOSE,
   REDISTRIBUTION_SUMMARY,
@@ -57,6 +58,29 @@ export function DataVintageBadge({ manifest, competitions }: DataVintageBadgePro
       <span className="data-vintage__redistribution">{REDISTRIBUTION_SUMMARY}</span>
       <code className="data-vintage__pin">{manifest.dataset_version}</code>
     </p>
+  );
+}
+
+/** StatsBomb's logo, which the StatsBomb Public Data User Agreement (clause
+ *  1.4) requires on published analysis of its data (`D078`,
+ *  `scoutlens-jtt.25`). The file is StatsBomb's own, byte for byte; this sets
+ *  only the size it renders at. It is served from this site, not StatsBomb's,
+ *  and loads lazily: every route shows it below the fold. */
+export function StatsBombLogo({ className }: { className?: string }) {
+  return (
+    // A plain <img>: the export does not optimise images
+    // (`images.unoptimized`), so next/image would add client JavaScript and
+    // nothing else.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={className === undefined ? "attribution-logo" : `attribution-logo ${className}`}
+      src={statsbombLogo.src}
+      width={statsbombLogo.width}
+      height={statsbombLogo.height}
+      alt="StatsBomb"
+      loading="lazy"
+      decoding="async"
+    />
   );
 }
 
@@ -131,6 +155,8 @@ export function ProviderBoundary({ manifest, research, competitions }: ProviderB
           </p>
         </article>
         <article className="provider-boundary__card provider-boundary__card--replication">
+          {/* `scoutlens-jtt.25` (D078): the replication's provider, by its own logo. */}
+          {replication ? <StatsBombLogo /> : null}
           <h3>External replication — aggregate only</h3>
           <p>
             {replication

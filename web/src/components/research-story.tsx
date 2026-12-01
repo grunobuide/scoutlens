@@ -14,6 +14,7 @@ import {
 import { explainMetric } from "@/content/evidence-explanations";
 import { providerLabel } from "@/content/provenance";
 import { metricTag, QuantityGlossary, quantityTag } from "@/components/quantity-glossary";
+import { StatsBombLogo } from "@/components/data-provenance";
 import type {
   AnyResearchSummaryArtifact,
 } from "@/contracts/showcase-repository";
@@ -299,7 +300,8 @@ export function ProvenanceDrawer({ story }: { story: ShowcaseStory }) {
           </p>
         </article>
         <article>
-          <p className="source-mark source-mark--statsbomb">StatsBomb</p>
+          {/* `scoutlens-jtt.25` (D078): StatsBomb's logo replaces the text badge that stood in for it. */}
+          <StatsBombLogo />
           <h2>Aggregate replication only</h2>
           <p>
             StatsBomb Open Data results are published as aggregate analysis. Raw and per-player data are not redistributed; the User Agreement also restricts commercial use.
