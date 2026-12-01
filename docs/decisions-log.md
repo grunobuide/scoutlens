@@ -3391,14 +3391,20 @@ decided on 2026-11-25 that the logo lands after the redesign's deploy (#210)
 and before the LinkedIn post that announces it.
 
 1. **Where.** In `ProviderBoundary`'s replication card, which every route
-   renders, and in the provenance drawer's StatsBomb source mark on the
-   landing. Both sit beside the statement that the replication is
+   renders, and in the landing's StatsBomb source card, where it replaces
+   the CSS text badge. Both sit beside the statement that the replication is
    aggregate-only.
-2. **The file.** The Media Pack logo, unmodified, under
-   `web/src/assets/attribution/`. It is imported statically, so the export
-   fingerprints it, the GitHub Pages base path applies, and the page makes
-   no third-party request. The owner downloads it: the Media Pack now
-   redirects to Hudl's asset portal, which asks for a download reason.
+2. **The file.** StatsBomb's own logo, `img/SB - Icon Lockup - Colour
+   positive.png` from the open-data repository the data comes from (git blob
+   `fc75fa646cba5d0fa9dfcf8b183646b5fe32d8cc`, 120,793 bytes, the image that
+   repository's README displays). It is stored unmodified as
+   `web/src/assets/attribution/statsbomb-logo.png`, and a unit test pins the
+   blob id, so an edited or re-encoded copy fails. The Media Pack was the
+   first choice, but it now redirects to Hudl's asset portal, which asks for
+   a download reason; the owner approved the repository copy on 2026-12-01.
+   It is imported statically, so the export fingerprints it, the GitHub
+   Pages base path applies, and the page makes no third-party request. It
+   loads lazily, because every route shows it below the fold.
 3. **The contract.** `docs/frontend-agent-contract.md` gains a row for
    `web/src/assets/attribution/**`, **Conditional** on `scoutlens-jtt`. A
    provider's mark is stored as the provider supplies it; a frontend bead
@@ -3407,6 +3413,13 @@ and before the LinkedIn post that announces it.
    pinned source, the User Agreement, and per clause what it forbids or
    requires and what ScoutLens does about it. It also says the logo is
    StatsBomb's mark, which this repository's MIT licence does not cover.
+5. **The StatsBomb load check.** `claims-consistency.spec.ts` fails any page
+   that links or loads a URL mentioning StatsBomb outside an allowlist. It
+   now exempts exactly one file, the logo, and only from the page's own
+   origin. Renaming the file to slip past the check was rejected: the
+   exemption should be visible in the test. `statsbomb-attribution.spec.ts`
+   checks that the logo renders, decodes and keeps its aspect ratio on
+   every route.
 
 **What stays frozen.** No StatsBomb number, caveat or claim changes, and the
 replication stays aggregate-only (showcase contract invariant 12).
