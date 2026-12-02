@@ -30,7 +30,7 @@ import { SHOWCASE_BASE, waitForStablePage } from "./helpers";
 
 const REPOSITORY_ROOT = join(__dirname, "..", "..");
 const REPOSITORY_BLOB = "https://github.com/grunobuide/scoutlens/blob/main/";
-const DISPLAY_NAME = "Yumusarái Labs";
+const DISPLAY_NAME = "Player Fingerprints";
 
 interface Manifest {
   featured_profile: { profile_key: string };

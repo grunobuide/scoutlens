@@ -1,6 +1,6 @@
 # ScoutLens web
 
-Static Next.js App Router shell for the evidence-first Player Fingerprint Lab.
+Static Next.js App Router site for Player Fingerprints, an evidence-first case study in evaluation.
 Scientific computation remains in Python; this package validates and reads the
 versioned `scoutlens.showcase/1.0.0` artifacts.
 

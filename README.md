@@ -1,15 +1,15 @@
-# Yumusarái Labs — Evidence-first Player Fingerprints
+# Player Fingerprints — an evidence-first case study in evaluation
 
 [![quality](https://github.com/grunobuide/scoutlens/actions/workflows/tests.yml/badge.svg)](https://github.com/grunobuide/scoutlens/actions/workflows/tests.yml)
 
 **Live: [grunobuide.github.io/scoutlens](https://grunobuide.github.io/scoutlens/)**
  · [Case study](docs/case-study.md) · [How it works](https://grunobuide.github.io/scoutlens/science/)
 
-Yumusarái Labs is a research-backed portfolio project for building, testing, and
+Player Fingerprints is a case study in evaluation: building, testing, and
 explaining statistical fingerprints of football players from event data.
 It combines reproducible data engineering, deliberately simple baselines,
 external replication, uncertainty-aware evaluation, and an interactive
-Player Fingerprint Lab.
+explorer of every published profile.
 
 The feasibility phase is complete: **event-derived profiles contain a stable
 individual fingerprint worth turning into a flagship experience.** The project
@@ -18,7 +18,9 @@ signing, or predicts transfer success.
 
 ### Two names, on purpose
 
-The published name is **Yumusarái Labs**. Everything a machine resolves is still
+The published name is **Player Fingerprints**. It was published as Yumusarái
+Labs until `D079` renamed it for what it is: a case study, not a lab.
+Everything a machine resolves is still
 `scoutlens`: this repository and its URL, the Python package and its imports,
 the `SCOUTLENS_*` environment variables, the `scoutlens.showcase/2.0.0` artifact
 contract, the dataset pins and the release tags.
@@ -33,11 +35,11 @@ dataset identity this project's own numbers are quoted against.
 
 The boundary is frozen in
 [`docs/public-identity-contract.md`](docs/public-identity-contract.md), with the
-reasoning in `D058` of the [decisions log](docs/decisions-log.md).
+reasoning in `D058` and `D079` of the [decisions log](docs/decisions-log.md).
 
 ## Why this project is interesting
 
-Yumusarái Labs is not a story about adding the most complex model available. It is
+Player Fingerprints is not a story about adding the most complex model available. It is
 a record of scientific decisions under imperfect real-world data:
 
 - A 32-feature cosine baseline recovered the same player's second-half profile
@@ -92,7 +94,7 @@ flowchart LR
     F --> E["Retrieval, robustness, and uncertainty"]
     E --> R["Versioned result artifacts + manifests"]
     R --> X["Showcase artifact contract"]
-    X --> UI["Interactive Player Fingerprint Lab (static site)"]
+    X --> UI["Interactive explorer (static site)"]
     X --> AI["Grounded explanation toolkit (local CLI)"]
 ```
 
@@ -303,7 +305,7 @@ public/showcase/v1/             generated public contract, index, evidence, and 
 docs/                           methods, provenance, decisions, results, architecture
 ```
 
-The static web foundation, the public showcase contract, the interactive Lab,
+The static web foundation, the public showcase contract, the interactive explorer,
 the uncertainty layer and the grounded-explanation toolkit are delivered and
 deployed. What is **not** delivered is a demonstration model: the evaluation
 harness and its preregistered threshold exist and are tested, but no model has
@@ -320,7 +322,7 @@ deliberately not versioned here.
 - **Wyscout/Pappalardo:** CC BY 4.0. The public flagship dataset will use only
   attributed, derived Wyscout aggregates.
 - **StatsBomb Open Data:** non-commercial, no raw-data redistribution, and logo
-  attribution required for published analysis. Yumusarái Labs exposes StatsBomb only
+  attribution required for published analysis. Player Fingerprints exposes StatsBomb only
   as aggregate replication evidence; raw and per-player derived tables remain
   local.
 - **This repository's code:** [MIT](LICENSE). The MIT licence covers the code here,

@@ -73,7 +73,7 @@ function describeRefusal(): LabProblem {
     title: "The evidence for this profile could not be loaded",
     message:
       "The challenge fails closed when the published artifacts disagree. No partially trusted " +
-      "values are displayed; the full Lab below reads the same verified dataset.",
+      "values are displayed; the full explorer below reads the same verified dataset.",
     canRetry: true,
   };
 }

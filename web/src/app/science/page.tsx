@@ -9,7 +9,7 @@ import { loadShowcaseStory } from "@/content/load-showcase-story";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "The frozen question, controls, replication, null result, and evidence boundary behind Yumusarái Labs.",
+  description: "The frozen question, controls, replication, null result, and evidence boundary behind Player Fingerprints.",
 };
 
 export default async function SciencePage() {
@@ -30,7 +30,7 @@ export default async function SciencePage() {
         </p>
         <div className="science-orientation">
           <p>
-            Yumusarái Labs asks one question: can a player&apos;s statistical profile identify them?
+            Player Fingerprints asks one question: can a player&apos;s statistical profile identify them?
             We take public football event data from the {story.manifest.source.season}{" "}
             season, split every player&apos;s play time into two chronological halves, and test
             whether{" "}
@@ -58,7 +58,7 @@ export default async function SciencePage() {
           <article>
             <h3>Engineering</h3>
             <p>
-              Yumusarái Labs is a static website. Every number is computed in Python from frozen
+              Player Fingerprints is a static website. Every number is computed in Python from frozen
               event data, exported as immutable JSON, and consumed by a typed TypeScript
               client. There is no backend, no live database, and no client-side computation
               of retrieval, ranks, or similarities. Quality gates enforce the build, the
@@ -80,7 +80,7 @@ export default async function SciencePage() {
               softens a caveat, or makes a recommendation.
             </p>
             <p>
-              The machine learning is offline: the Fingerprint Lab ranks with one non-negative
+              The machine learning is offline: the explorer ranks with one non-negative
               weight per measurement, fitted on the frozen Wyscout training split and published
               with the results.
             </p>

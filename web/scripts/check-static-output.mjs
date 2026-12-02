@@ -33,7 +33,7 @@ const meaningfulStaticContent = {
   // `scoutlens-rdz.13` (D075): the route's headline, its two section headings
   // and the decisions log the trail ends on.
   "case-study/index.html": [
-    "How I built Yumusarái Labs",
+    "How I built Player Fingerprints",
     "Each test made the claim smaller",
     "No backend. Every number comes from a file you can inspect.",
     "Every decision, in order",

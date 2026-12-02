@@ -822,7 +822,7 @@ NARRATIVE = REPO_ROOT / "docs" / "public-experience-narrative.md"
 #: display name and permits no other edit. The same constant as
 #: `web/src/content/narrative.ts` and `e2e/claims-consistency.spec.ts`.
 FROZEN_NAME = "ScoutLens"
-DISPLAY_NAME = "Yumusarái Labs"
+DISPLAY_NAME = "Player Fingerprints"
 
 #: The Lab boundary `D066` retired. The desktop still was captured before it
 #: (`d79e336`), so its alt text describes it until `scoutlens-jtt.27`

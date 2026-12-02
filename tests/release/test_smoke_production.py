@@ -88,7 +88,7 @@ def _page(*, heading: str, brand: str = "ScoutLens", monogram: str = "SL") -> st
 HOME_H1 = "Can 32 numbers recognise a footballer?"
 LAB_H1 = "Compare one player with himself."
 SCIENCE_H1 = "The science is the sequence, not one headline number."
-CASE_STUDY_H1 = "How I built Yumusarái Labs"
+CASE_STUDY_H1 = "How I built Player Fingerprints"
 
 HEADINGS = {
     "": HOME_H1,
@@ -167,14 +167,14 @@ def test_renaming_the_wordmark_changes_nothing(monkeypatch: pytest.MonkeyPatch) 
     before = _install(monkeypatch, Host(_site()))
     old_results, old_home = smoke.check_routes(BASE)
 
-    after = _install(monkeypatch, Host(_site(brand="Yumusarái Labs", monogram="YL")))
+    after = _install(monkeypatch, Host(_site(brand="Player Fingerprints", monogram="PF")))
     new_results, new_home = smoke.check_routes(BASE)
 
     assert [(r.name, r.ok) for r in old_results] == [(r.name, r.ok) for r in new_results]
     assert _failures(new_results) == []
     assert before.requested == after.requested
     assert "ScoutLens" in old_home and "ScoutLens" not in new_home
-    assert "Yumusarái Labs" in new_home
+    assert "<span>Player Fingerprints</span>" in new_home
 
 
 def test_no_sentinel_is_a_brand_or_chrome_string() -> None:

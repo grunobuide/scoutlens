@@ -558,7 +558,7 @@ export function describeLabError(error: unknown): LabProblem {
         eyebrow: "Integrity check failed",
         title: "This profile does not match the active manifest",
         message:
-          "Yumusarái Labs stopped before rendering any profile values. Refresh the versioned assets, then retry.",
+          "Player Fingerprints stopped before rendering any profile values. Refresh the versioned assets, then retry.",
         canRetry: true,
       };
     }
@@ -575,17 +575,17 @@ export function describeLabError(error: unknown): LabProblem {
         eyebrow: "Incompatible data",
         title: "The selected profile failed contract validation",
         message:
-          "The Lab fails closed when schema or dataset versions disagree. No partially trusted values are displayed.",
+          "The explorer fails closed when schema or dataset versions disagree. No partially trusted values are displayed.",
         canRetry: true,
       };
     }
   }
   return {
     kind: "unavailable",
-    eyebrow: "Lab unavailable",
+    eyebrow: "Explorer unavailable",
     title: "The verified showcase data could not be prepared",
     message:
-      "Retry the data load or continue to the scientific record; the Lab will not invent fallback players or values.",
+      "Retry the data load or continue to the scientific record; the explorer will not invent fallback players or values.",
     canRetry: true,
   };
 }

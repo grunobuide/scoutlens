@@ -1,6 +1,6 @@
 # Showcase payload distribution
 
-The Player Fingerprint Lab uses the complete 1,257-profile Gate-2 population,
+The site's explorer uses the complete 1,257-profile Gate-2 population,
 but those canonical JSON files total 147,054,404 bytes and are deliberately
 excluded from Git. A content-addressed release asset makes the static showcase
 buildable from a clean clone without downloading or reconstructing provider

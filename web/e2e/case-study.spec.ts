@@ -162,7 +162,7 @@ test.describe("the case study's research trail", () => {
     await page.goto(ROUTE);
     await waitForStablePage(page);
     const links = page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link");
-    await expect(links).toHaveText(["Overview", "Fingerprint Lab", "How it works", "Case study"]);
+    await expect(links).toHaveText(["Overview", "Explorer", "How it works", "Case study"]);
     await expect(links.nth(3)).toHaveAttribute("href", ROUTE);
   });
 });

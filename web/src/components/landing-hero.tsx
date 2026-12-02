@@ -44,7 +44,7 @@ export function LandingHero({ story, featureCount }: { story: LandingStory; feat
     <section className="hero shell">
       <div className="hero__copy">
         <DataVintageBadge manifest={manifest} competitions={story.competitions} />
-        <p className="eyebrow">Player Fingerprint Lab</p>
+        <p className="eyebrow">A case study in evaluation</p>
         {/*
           D075: the question the owner chose. One template string, so the
           served HTML carries the sentence as one run of text, which is what
@@ -61,7 +61,7 @@ export function LandingHero({ story, featureCount }: { story: LandingStory; feat
         </p>
         <ThesisStatement thesisClassName="lede" boundaryClassName="hero__boundary" />
         {/* Narrative §6.3, frozen: these two labels, in this order (D075). */}
-        <div className="actions" aria-label="Explore Yumusarái Labs">
+        <div className="actions" aria-label="Explore Player Fingerprints">
           <Link className="button button--primary" href="/lab/">
             Explore every fingerprint
           </Link>

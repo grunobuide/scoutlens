@@ -78,6 +78,9 @@ ROUTES = (
 #: each appears twice on its own route and zero times on the others. The
 #: redesign rewrote the home `h1` and added `/case-study/` (`D075`); both were
 #: re-measured on 2026-11-25 against the deployed redesign (`scoutlens-rdz.30`).
+#: `D079` (`scoutlens-rdz.31`) renamed the brand inside the case-study `h1`; the
+#: phrase is still that route's alone, and the post-deploy run of this gate
+#: checks it against production.
 #: The home phrase carries the feature count the `h1` reads from the catalogue,
 #: so a new count rewrites the `h1` and this gate fails, as it should.
 #:
@@ -92,7 +95,7 @@ EXPECTED_TEXT = {
     "": "Can 32 numbers recognise a footballer?",
     "lab/": "Compare one player with himself.",
     "science/": "The science is the sequence, not one headline number.",
-    "case-study/": "How I built Yumusarái Labs",
+    "case-study/": "How I built Player Fingerprints",
     "lab/?player=wy-8287-c-795": "Compare one player with himself.",
 }
 

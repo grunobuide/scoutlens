@@ -103,8 +103,10 @@ section).
 **Meeting A/B wording rules.** Where a single sentence is required (opengraph,
 release tagline, case-study one-liner), the thesis may be abbreviated, but the
 boundary sentence must still appear within the same reading context (same
-paragraph list or adjacent card). The project name is **ScoutLens**; the
-experience is the **Player Fingerprint Lab**.
+paragraph list or adjacent card). The thesis above was written as "ScoutLens";
+the public name substituted for it is **Player Fingerprints**, a case study in
+evaluation, and the interactive surface is the **explorer**
+([D079](decisions-log.md)). The technical name stays `scoutlens`.
 
 ## 3. The 30-second explanation
 
@@ -187,10 +189,14 @@ Amended by [D075](decisions-log.md) (`scoutlens-rdz.1`): the top navigation
 gains **Case study** as its fourth item, after the three frozen labels, which
 do not change, and the `/case-study/` route is added.
 
+Amended by [D079](decisions-log.md) (`scoutlens-rdz.31`): `/lab/` is labelled
+**Explorer**, because the project is a case study and the route is where its
+evidence is explored. The URL does not change.
+
 | Route | Label | Notes |
 |---|---|---|
-| `/` | **Overview** | Wordmark "ScoutLens" links here. |
-| `/lab/` | **Fingerprint Lab** | Interactive evidence surface. |
+| `/` | **Overview** | Wordmark "Player Fingerprints" links here ([D079](decisions-log.md)). |
+| `/lab/` | **Explorer** | Interactive evidence surface. Labelled "Fingerprint Lab" until [D079](decisions-log.md). |
 | `/science` | **How it works** | URL retained; label changes from "Science" on implementation (per D034). |
 | `/case-study/` | **Case study** | Fourth top-nav item ([D075](decisions-log.md)); what it may render is §6.2's. Same static-check obligations as the other routes: one h1, the landmarks, the "not current scouting information" notice and the provenance markers. |
 | `/` (footer) | Provenance links | Audit trail lives on landing and `/science`; apart from `/case-study/` ([D075](decisions-log.md)), no separate `/about` route is added. |
