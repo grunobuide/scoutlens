@@ -11,21 +11,26 @@ import {
 } from "./helpers";
 
 /**
- * `scoutlens-vif.4`. The display brand is Yumusarái Labs; every technical
- * identifier stays `scoutlens`.
+ * `scoutlens-vif.4`, renamed by `scoutlens-rdz.31` (D079). The display brand
+ * is Player Fingerprints; every technical identifier stays `scoutlens`.
  *
- * The assertions worth reading are the last two groups. One proves the accent
- * actually renders in the pinned font rather than silently falling back — a
+ * The assertions worth reading are the last two groups. One proves the
+ * wordmark renders in the pinned font rather than silently falling back — a
  * missing glyph does not error, so nothing else would tell us. The other pins
  * the single reader-facing occurrence of the old name that this rename may not
  * touch, so that finding it on the page leads to the explanation instead of to
  * a defect report.
  */
 
-const BRAND = "Yumusarái Labs";
-const MONOGRAM = "YL";
-const DESCRIPTOR = "Player Fingerprint Lab";
+const BRAND = "Player Fingerprints";
+const MONOGRAM = "PF";
+const DESCRIPTOR = "A case study in evaluation";
+/** The `/lab/` route's nav label and page title (D079). */
+const EXPLORER = "Explorer";
+/** `ScoutLens` until D058; it survives only in the pinned provenance note. */
 const RETIRED = "ScoutLens";
+/** `Yumusarái Labs` until D079; it survives nowhere on the site. */
+const RETIRED_LABS = /Yumusar[aá]i/i;
 const PROFILE = "wy-8287-c-795";
 
 const ROUTES = ["/", "/lab/", "/science/", "/case-study/"] as const;
@@ -83,10 +88,10 @@ test.describe("the brand is on every route", () => {
 
   test("the title default and template both carry the brand", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(`${BRAND} — Player Fingerprints`);
+    await expect(page).toHaveTitle(`${BRAND} — a case study in evaluation`);
 
     await page.goto("/lab/");
-    await expect(page).toHaveTitle(`Fingerprint Lab — ${BRAND}`);
+    await expect(page).toHaveTitle(`${EXPLORER} — ${BRAND}`);
 
     await page.goto("/science/");
     await expect(page).toHaveTitle(`How it works — ${BRAND}`);
@@ -115,7 +120,7 @@ test.describe("the surfaces a rename usually breaks", () => {
 
     await expect(page.locator(".wordmark")).toContainText(BRAND);
     await expect(page.locator(".wordmark__mark")).toHaveText(MONOGRAM);
-    await expect(page).toHaveTitle(`${BRAND} — Player Fingerprints`);
+    await expect(page).toHaveTitle(`${BRAND} — a case study in evaluation`);
 
     await context.close();
   });
@@ -193,7 +198,7 @@ test.describe("the surfaces a rename usually breaks", () => {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "Overview" })).toBeFocused();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: "Fingerprint Lab" })).toBeFocused();
+    await expect(page.getByRole("link", { name: EXPLORER, exact: true })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "How it works" })).toBeFocused();
     await page.keyboard.press("Tab");
@@ -223,7 +228,7 @@ test.describe("the header the redesign gives the brand (scoutlens-rdz.7)", () =>
     expect(
       expected.map((item) => item.label),
       "the three frozen labels must always be in the nav",
-    ).toEqual(expect.arrayContaining(["Overview", "Fingerprint Lab", "How it works"]));
+    ).toEqual(expect.arrayContaining(["Overview", EXPLORER, "How it works"]));
 
     await page.goto("/");
     await waitForStablePage(page);
@@ -243,8 +248,7 @@ test.describe("the header the redesign gives the brand (scoutlens-rdz.7)", () =>
       await page.goto("/");
       await waitForStablePage(page);
 
-      // D075 and public-identity-contract.md §1: "Player Fingerprint Lab",
-      // not the design's "Player Fingerprints".
+      // D075 placed it and D079 worded it (public-identity-contract.md §1).
       const descriptor = page.locator(".site-header .site-brand__descriptor");
       await expect(descriptor).toHaveText(DESCRIPTOR);
       await expect(descriptor).toBeVisible();
@@ -274,7 +278,7 @@ test.describe("the header the redesign gives the brand (scoutlens-rdz.7)", () =>
 });
 
 test.describe("the accent, and the old name that stays", () => {
-  test("á renders in the pinned font instead of falling back silently", async ({
+  test("the wordmark renders in the pinned font instead of falling back silently", async ({
     page,
     browserName,
   }) => {
@@ -284,10 +288,11 @@ test.describe("the accent, and the old name that stays", () => {
     await waitForStablePage(page);
     await page.evaluate(() => document.fonts.ready);
 
-    // Inter ships here as two local woff2 subsets. `á` should be in `latin`,
-    // but a glyph the subset lacks does not error — it falls back to Arial and
-    // the only symptom is that the wordmark looks slightly wrong. So ask the
-    // renderer which font it actually used, rather than assuming the subset.
+    // Inter ships here as two local woff2 subsets. A glyph the subset lacks
+    // does not error — it falls back to Arial and the only symptom is that the
+    // wordmark looks slightly wrong. The accent this check was written for left
+    // with D079; the check stays, because a font regression fails the same way.
+    // So ask the renderer which font it actually used.
     const client = await page.context().newCDPSession(page);
     await client.send("DOM.enable");
     await client.send("CSS.enable");
@@ -304,8 +309,8 @@ test.describe("the accent, and the old name that stays", () => {
 
     expect(fonts.length, "no platform font was reported for the wordmark").toBeGreaterThan(0);
     const families = fonts.map((font) => font.familyName);
-    // One family for the whole string: a second one means some characters —
-    // in practice the accented vowel — came from somewhere else.
+    // One family for the whole string: a second one means some characters
+    // came from somewhere else.
     expect(
       fonts.length,
       `the wordmark rendered in more than one font: ${families.join(", ")}`,
@@ -339,6 +344,8 @@ test.describe("the accent, and the old name that stays", () => {
     const inNote = noteText.split(RETIRED).length - 1;
 
     expect(inNote, "the provenance note should still carry the artifact's own wording").toBe(1);
+    // The name D079 retired has no such exception: it is not in any artifact.
+    expect(pageText, "a display surface still carries the name D079 retired").not.toMatch(RETIRED_LABS);
     expect(
       occurrences,
       `found ${occurrences} occurrences of "${RETIRED}" but only ${inNote} are accounted for ` +

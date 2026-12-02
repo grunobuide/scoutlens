@@ -349,7 +349,7 @@ test("the supported and unsupported claims are the artifact's, verbatim", async 
  * one permitted difference is the display name the public identity contract
  * substitutes for "ScoutLens".
  */
-const DISPLAY_NAME = "Yumusarái Labs";
+const DISPLAY_NAME = "Player Fingerprints";
 
 function frozenQuote(label: string): string {
   const lines = readFileSync(join(REPOSITORY_ROOT, "docs", "public-experience-narrative.md"), "utf8").split(/\r?\n/);
@@ -832,10 +832,10 @@ test.describe("without JavaScript", () => {
   // D077 (`scoutlens-rdz.28`): /science/ said AI "may narrate … in the
   // future" while /case-study/ said none is planned. Q6 is answerable from
   // either page, so both tell one story, and both say where the machine
-  // learning is: offline, in the Lab's weights.
+  // learning is: offline, in the explorer's weights.
   test("/science/ and /case-study/ tell the same AI story, machine learning included", async ({ page }) => {
     const LEARNED_WEIGHTS =
-      "The machine learning is offline: the Fingerprint Lab ranks with one non-negative weight per " +
+      "The machine learning is offline: the explorer ranks with one non-negative weight per " +
       "measurement, fitted on the frozen Wyscout training split and published with the results.";
     for (const route of ["/science/", "/case-study/"]) {
       await page.goto(route);

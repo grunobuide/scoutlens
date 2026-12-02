@@ -1,7 +1,14 @@
-# Public identity contract — Yumusarái Labs
+# Public identity contract — Player Fingerprints
 
 Frozen by `scoutlens-vif.2`, decision [`D058`](decisions-log.md). The owner chose
 the name in `scoutlens-vif.1` on 2026-09-24.
+
+**Amended by [`D079`](decisions-log.md) (`scoutlens-rdz.31`, 2026-12-02).** The
+display name is now **Player Fingerprints**, the owner's choice: the project is
+one case study, not a lab, and a visitor met three names for it. §1, §2, §3.4
+and §6 state the current identity. §3 to §3.2 are the inventory of the
+2026-09 rename and stay as its record; the rules in §4, §5, §7, §9 and §10
+bind this rename unchanged.
 
 This contract exists so the rename can be executed by *surface*, not by search
 and replace. It names every string that changes, every string that must not, and
@@ -21,16 +28,19 @@ executor stops — the same rule `CLAUDE.md` applies to beads.
 
 | Field | Value |
 |---|---|
-| Display name | **Yumusarái Labs** — with the acute accent, exactly |
-| ASCII slug | `yumusarai-labs` |
-| Plain-text fallback | `Yumusarai Labs` (only where an accent cannot be carried) |
-| Monogram | **YL** — two letters, replacing `SL` in the existing header mark |
-| Product descriptor | **Player Fingerprint Lab** — unchanged |
-| Title default | `Yumusarái Labs — Player Fingerprints` |
-| Title template | `%s — Yumusarái Labs` |
-| Attribution | *Nome inspirado em yumusarái, do nheengatu, associado a brincar e divertir-se.* |
+| Display name | **Player Fingerprints** |
+| ASCII slug | `player-fingerprints` |
+| Plain-text fallback | none: the name is plain ASCII |
+| Monogram | **PF** — two letters, replacing `YL` in the header mark |
+| Descriptor | **A case study in evaluation** — under the wordmark and as the landing eyebrow, replacing "Player Fingerprint Lab" |
+| `/lab/` label | **Explorer** — the nav label and the page title; the URL stays `/lab/`. In prose, "the explorer" |
+| Title default | `Player Fingerprints — a case study in evaluation` |
+| Title template | `%s — Player Fingerprints` |
+| Retired names | `ScoutLens` (until `D058`), `Yumusarái Labs` (`D058` until `D079`) |
 
-**On the attribution.** The sources are recorded in `scoutlens-vif.1`: Taylor,
+**On the retired name's attribution.** Yumusarái Labs is no longer published.
+Where a document still discusses it, these rules still bind. The sources are
+recorded in `scoutlens-vif.1`: Taylor,
 *Contos populares em nheengatu* (RBLA 17, 2025) glosses *divertir-se*, and the
 UnB 2020 dissertation glosses `u-yumusarai` as *brincar*. Two things follow, and
 both are binding on copy:
@@ -42,10 +52,10 @@ both are binding on copy:
   dictionary translation and may not be presented as one. Brand intent may be
   stated as intent; a gloss may only be stated with its source.
 
-**On availability.** The collision check in `vif.1` found no obvious same-name
-Labs brand. That is not proof. Domains, handles and trademark status are
-**unverified**, no availability claim may be published, and no registration or
-purchase is authorised by this contract or by any child of `scoutlens-vif`.
+**On availability.** Player Fingerprints is a descriptive phrase, not a mark,
+and no collision, domain, handle or trademark check was run for it. No
+availability claim may be published, and no registration or purchase is
+authorised by this contract, by `D079` or by any child of `scoutlens-vif`.
 
 ---
 
@@ -54,7 +64,7 @@ purchase is authorised by this contract or by any child of `scoutlens-vif`.
 > **The brand is what a reader sees. The identity is what a machine resolves.
 > They are now two different names, on purpose.**
 
-A reader sees Yumusarái Labs. A build, an import, a URL, a dataset pin, an
+A reader sees Player Fingerprints. A build, an import, a URL, a dataset pin, an
 environment variable, a schema string and a Beads id all still say `scoutlens`,
 and will keep saying it. That is not lag to be cleaned up later — renaming any
 of them would break a published artifact digest, a live deep link, or a
@@ -148,8 +158,6 @@ missing glyph does not error — it silently falls back to Arial, and only a
 rendered comparison shows it. `vif.4` verifies the accent by looking at the
 wordmark, not by assuming the subset. Adding a font file is a non-goal.
 
----
-
 ### 3.3 The surfaces that are not files
 
 Added by `scoutlens-vif.7`, which exists because §3 originally missed all of
@@ -182,6 +190,35 @@ The cost of having missed this once is recorded in `scoutlens-vif.7`: through th
 entire rename, the repository's own description claimed the project did RAG. It
 does not, has never, and the claim outranked every careful disclaimer in the
 documents because GitHub prints it above the README.
+
+### 3.4 The `D079` inventory — Yumusarái Labs to Player Fingerprints
+
+`scoutlens-rdz.31`. Display strings only, as in §3; the approval for the
+Conditional copy rows is the owner's decision of 2026-12-02, for a name
+substitution plus "the Lab" becoming "the explorer", and nothing else.
+
+| File | Strings |
+|---|---|
+| `web/src/app/layout.tsx` | title default, title template, `applicationName` |
+| `web/src/components/site-header.tsx` | home link `aria-label`, mark `PF`, wordmark, descriptor, the `/lab/` nav label |
+| `web/src/components/landing-hero.tsx` | eyebrow (the descriptor), the actions group's `aria-label` |
+| `web/src/content/narrative.ts` | `DISPLAY_NAME`, which the thesis substitutes for "ScoutLens" (`D066`) |
+| `web/src/app/lab/page.tsx` | page title `Explorer` |
+| `web/src/app/science/page.tsx` | description, two sentences that name the project, "the explorer ranks" in the method sentence (`D077`) |
+| `web/src/app/case-study/page.tsx` | description, `h1`, "the explorer ranks" in the method sentence (`D077`) |
+| `web/src/content/showcase-lab.ts` | the integrity message's name (row 12 above), and "the Lab" in two error messages and one eyebrow |
+| `web/src/content/evidence-explanations.ts`, `web/src/content/load-identity-challenge.ts` | one "the Lab" each |
+
+**Not renamed, on purpose.** The `/lab/` URL and every deep link; file, CSS
+class, component and test names that say `lab` (they are identifiers, like
+`scoutlens`); the committed stills and the walkthrough, and the captions in
+`web/scripts/capture-demo.mjs` bound to it, which `scoutlens-jtt.27`
+re-captures from the renamed deployment; `docs/redesign/**`, the working record
+of a finished redesign; and every decision, closed bead and acceptance record.
+
+**The surfaces that are not files (§3.3).** The repository description still
+names Yumusarái Labs. It is the owner's to word: `scoutlens-rdz.31` proposes
+text and applies only what the owner chooses.
 
 ---
 
@@ -268,9 +305,9 @@ Git Bash rewrites the base path into a filesystem path.
   name, and the error boundary still refuses to show profile values.
 
 **Accessibility.** Tab order unchanged: skip link → wordmark home link →
-Overview → Fingerprint Lab → How it works. The home link's accessible name is
-the new one. The `YL` mark stays `aria-hidden`; it is decoration, and a screen
-reader must get the name once, not twice.
+Overview → Explorer → How it works → Case study (`D075`, `D079`). The home
+link's accessible name is the new one. The `PF` mark stays `aria-hidden`; it is
+decoration, and a screen reader must get the name once, not twice.
 
 **Metadata.** Title default and template on all three routes, plus
 `applicationName`.

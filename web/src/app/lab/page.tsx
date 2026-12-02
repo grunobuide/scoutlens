@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
       ? `${lab.profiles.length.toLocaleString("en-US")} player profiles and compare ${lab.catalog.features.length}`
       : "player profiles and compare";
   return {
-    title: "Fingerprint Lab",
+    title: "Explorer",
     description: `Search ${counted} event-derived measurements across two chronological periods.`,
   };
 }

@@ -266,7 +266,7 @@ describe("the panel fails closed", () => {
       datasetVersion: null,
       problem: {
         kind: "unavailable",
-        eyebrow: "Lab unavailable",
+        eyebrow: "Explorer unavailable",
         title: "The verified showcase data could not be prepared",
         message: "Retry the data load.",
         canRetry: true,

@@ -12,14 +12,15 @@ Python API, which is free to move.
 
 ## [Unreleased] — the redesigned site
 
-The public site is redesigned as Yumusarái Labs, under
-[`D075`, `D076` and `D077`](docs/decisions-log.md). The research did not move:
+The public site is redesigned under
+[`D075`, `D076` and `D077`](docs/decisions-log.md), and renamed Player
+Fingerprints, a case study in evaluation (`D079`). The research did not move:
 no artifact, value, rounding, metric id, caveat or artifact order changed, and
 the thesis and its boundary are rendered verbatim and adjacent (`D066`).
 
 ### Added
 
-- **`/case-study/`, "How I built Yumusarái Labs"** — the research as six
+- **`/case-study/`, "How I built Player Fingerprints"** — the research as six
   decisions, each with the numbers it rests on read from the published
   artifacts, the caveats of every experiment it quotes, and the document behind
   it; where AI fits (coding agents under written contracts, the offline
@@ -44,6 +45,11 @@ the thesis and its boundary are rendered verbatim and adjacent (`D066`).
 
 ### Changed
 
+- **The public name is Player Fingerprints**, "a case study in evaluation",
+  replacing Yumusarái Labs and its "Player Fingerprint Lab" descriptor: the
+  project is one study, not a lab. The `/lab/` route's nav label and title are
+  now "Explorer", and its URL is unchanged. Every technical identifier is still
+  `scoutlens` (`D079`, `scoutlens-rdz.31`).
 - **The landing** opens with a question-led h1 whose count is the feature
   catalogue's length, read at build time. A facts strip and "The idea in 30
   seconds" follow the hero, the fingerprint preview draws each family as an
@@ -52,7 +58,7 @@ the thesis and its boundary are rendered verbatim and adjacent (`D066`).
 - **Palette and type** — the old green-black and lime are gone. Every text
   colour's contrast is measured and recorded in its style layer.
 - **`/science/` and `/case-study/` tell one AI story**: no AI in the site and
-  none planned, and the machine learning is offline, in the Fingerprint Lab's
+  none planned, and the machine learning is offline, in the explorer's
   learned weights (`D077`, `scoutlens-rdz.28`).
 
 ### Known limitations

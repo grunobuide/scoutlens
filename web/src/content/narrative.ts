@@ -14,7 +14,7 @@
  * can be edited here without the narrative owner editing section 2 first.
  */
 
-export const DISPLAY_NAME = "Yumusarái Labs";
+export const DISPLAY_NAME = "Player Fingerprints";
 
 export const THESIS =
   "On the pitch, a player's actions leave a stable statistical fingerprint; " +

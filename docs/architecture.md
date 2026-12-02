@@ -45,7 +45,7 @@ flowchart TB
 
     subgraph Flagship["Flagship experience — planned"]
         EX["Versioned showcase exporter"]
-        WEB["Static-first Player Fingerprint Lab"]
+        WEB["Static-first site and explorer"]
         UN["Match-resampled uncertainty"]
         LLM["Optional evidence-grounded explanation"]
     end

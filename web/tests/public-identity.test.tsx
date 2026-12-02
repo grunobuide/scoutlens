@@ -6,9 +6,10 @@ import { describe, expect, it } from "vitest";
 import { SiteHeader } from "@/components/site-header";
 
 /**
- * `scoutlens-vif.4`. The display brand is Yumusarái Labs; every technical
- * identifier stays `scoutlens`. Those are two different names on purpose, and
- * this file is the test that keeps them apart.
+ * `scoutlens-vif.4`, renamed by `scoutlens-rdz.31` (D079). The display brand is
+ * Player Fingerprints; every technical identifier stays `scoutlens`. Those are
+ * two different names on purpose, and this file is the test that keeps them
+ * apart.
  *
  * The frozen fields come from `docs/public-identity-contract.md` §1, and the
  * do-not-rename inventory from §4. The interesting half is the second one: a
@@ -16,47 +17,61 @@ import { SiteHeader } from "@/components/site-header";
  * break published deep links, import paths and artifact digests.
  */
 
-const BRAND = "Yumusarái Labs";
-const MONOGRAM = "YL";
-const DESCRIPTOR = "Player Fingerprint Lab";
-const SHORT_DESCRIPTOR = "Fingerprint Lab";
+const BRAND = "Player Fingerprints";
+const MONOGRAM = "PF";
+const DESCRIPTOR = "A case study in evaluation";
+/** The `/lab/` route's label in the nav and its page title (D079). */
+const EXPLORER = "Explorer";
 
+/** `ScoutLens` until D058, `Yumusarái Labs` until D079. */
 const RETIRED = "ScoutLens";
+const RETIRED_LABS = /Yumusar[aá]i/i;
 
 const REPO_ROOT = resolve("..");
 
 describe("the frozen display identity", () => {
-  it("names the brand with its accent in the header, exactly", () => {
+  it("names the brand in the header, and neither retired name", () => {
     const markup = renderToStaticMarkup(<SiteHeader />);
     expect(markup).toContain(BRAND);
     expect(markup).not.toContain(RETIRED);
-    // The accent is not decoration. `Yumusarai Labs` is the ASCII fallback for
-    // places that cannot carry one; a rendered page is not such a place.
-    expect(markup).not.toContain("Yumusarai Labs");
+    expect(markup).not.toMatch(RETIRED_LABS);
+    // "Lab" named the product until D079. The route is still /lab/, so the
+    // href stays; no label may say it.
+    expect(markup).not.toMatch(/>[^<]*\bLabs?\b[^<]*</);
   });
 
   it("carries the monogram as decoration, so a screen reader hears the name once", () => {
     const markup = renderToStaticMarkup(<SiteHeader />);
     expect(markup).toContain(`aria-hidden="true"`);
-    expect(markup).toContain(MONOGRAM);
+    expect(markup).toContain(`>${MONOGRAM}<`);
+    expect(markup).not.toContain("YL<");
     expect(markup).not.toContain("SL<");
     expect(markup).toContain(`aria-label="${BRAND} home"`);
   });
 
-  it("keeps the descriptor unchanged, in both the places it appears", async () => {
-    // The product is still the Player Fingerprint Lab. Only the publisher's
-    // name changed, and none of these strings is the publisher: the landing
-    // eyebrow carries the full descriptor, the nav and the /lab title carry
-    // its short form. A rename that touched any of them renamed the product.
+  it("labels /lab/ as the explorer in the nav and in the page title", async () => {
+    // D079: the route is where the case study's evidence is explored. Its URL
+    // is unchanged, because the shareable deep links point at it.
     const markup = renderToStaticMarkup(<SiteHeader />);
-    expect(markup).toContain(SHORT_DESCRIPTOR);
+    // Next's Link drops the trailing slash outside the build; the export adds it.
+    expect(markup).toMatch(new RegExp(`<a [^>]*href="/lab/?"[^>]*>${EXPLORER}</a>`));
+
+    const lab = await readFile(resolve("src", "app", "lab", "page.tsx"), "utf8");
+    expect(lab).toContain(`title: "${EXPLORER}",`);
+  });
+
+  it("puts the descriptor under the wordmark and in the landing eyebrow", async () => {
+    // D075 placed it, D079 worded it: under the wordmark, outside the link, so
+    // the link's accessible name is still the brand alone.
+    const markup = renderToStaticMarkup(<SiteHeader />);
+    expect(markup).toContain(`<p class="site-brand__descriptor">${DESCRIPTOR}</p>`);
+    const homeLink = markup.match(/<a class="wordmark"[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? "";
+    expect(homeLink, "the home link was not rendered").not.toBe("");
+    expect(homeLink).not.toContain(DESCRIPTOR);
 
     // `scoutlens-rdz.8`: the landing eyebrow lives in the hero component.
     const landing = await readFile(resolve("src", "components", "landing-hero.tsx"), "utf8");
     expect(landing).toContain(`<p className="eyebrow">${DESCRIPTOR}</p>`);
-
-    const lab = await readFile(resolve("src", "app", "lab", "page.tsx"), "utf8");
-    expect(lab).toContain(`title: "${SHORT_DESCRIPTOR}",`);
   });
 
   // `layout.tsx` is read as source rather than imported: it calls
@@ -64,22 +79,11 @@ describe("the frozen display identity", () => {
   // it here would test the bundler rather than the metadata.
   it("uses the brand in the title default, the title template and applicationName", async () => {
     const layout = await readFile(resolve("src", "app", "layout.tsx"), "utf8");
-    expect(layout).toContain(`default: "${BRAND} — Player Fingerprints",`);
+    expect(layout).toContain(`default: "${BRAND} — a case study in evaluation",`);
     expect(layout).toContain(`template: "%s — ${BRAND}",`);
     expect(layout).toContain(`applicationName: "${BRAND}",`);
     expect(layout).not.toContain(RETIRED);
-  });
-
-  it("sets the full descriptor under the wordmark, outside the home link (scoutlens-rdz.7)", () => {
-    // D075: "Player Fingerprint Lab" under the wordmark, not the design's
-    // "Player Fingerprints". Outside the link, so the link's accessible name
-    // is still the brand alone and the wordmark's own markup is unchanged.
-    const markup = renderToStaticMarkup(<SiteHeader />);
-    expect(markup).toContain(`<p class="site-brand__descriptor">${DESCRIPTOR}</p>`);
-    expect(markup).not.toContain("Player Fingerprints<");
-    const homeLink = markup.match(/<a class="wordmark"[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? "";
-    expect(homeLink, "the home link was not rendered").not.toBe("");
-    expect(homeLink).not.toContain(DESCRIPTOR);
+    expect(layout).not.toMatch(RETIRED_LABS);
   });
 
   it("leaves the description alone: it describes the work, not the publisher", async () => {
@@ -107,11 +111,11 @@ describe("the do-not-rename inventory", () => {
 
     expect(science).toContain("github.com/grunobuide/scoutlens");
     expect(story).toContain("github.com/grunobuide/scoutlens");
-    expect(JSON.parse(packageJson).name).not.toContain("yumusarai");
+    expect(JSON.parse(packageJson).name).not.toContain("fingerprints");
 
     // The layout is the file that changed most; it must not have acquired a
     // technical rename along the way.
-    expect(layout).not.toContain("yumusarai-labs");
+    expect(layout).not.toContain("player-fingerprints");
   });
 
   it("keeps the artifact contract string, which is validated fail-closed", async () => {

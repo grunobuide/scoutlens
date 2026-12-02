@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Case study",
   description:
-    "How Yumusarái Labs was built: a frozen question, a baseline to beat, a control that narrowed the claim, a replication and a published null.",
+    "How Player Fingerprints was built: a frozen question, a baseline to beat, a control that narrowed the claim, a replication and a published null.",
 };
 
 const repositoryRoot = "https://github.com/grunobuide/scoutlens/blob/main/";
@@ -141,7 +141,7 @@ export default async function CaseStudyPage() {
       <header className="page-intro page-intro--wide case-study__intro">
         <DataVintageBadge manifest={manifest} competitions={story.competitions} />
         <p className="eyebrow">Case study</p>
-        <h1>How I built Yumusarái Labs</h1>
+        <h1>How I built Player Fingerprints</h1>
         <p className="lede">
           Football analytics is full of similarity scores whose meaning is never pinned down. So
           this project asked a question that can be wrong: does an event-derived profile
@@ -303,7 +303,7 @@ export default async function CaseStudyPage() {
         <p className="case-study-ai__lede">
           There is no AI in the deployed site, and none is planned. No page calls a model: every
           number on these pages is computed in Python from frozen event data and read from a
-          published file. The machine learning is offline: the Fingerprint Lab ranks with one
+          published file. The machine learning is offline: the explorer ranks with one
           non-negative weight per measurement, fitted on the frozen Wyscout training split and
           published with the results.
         </p>

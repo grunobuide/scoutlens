@@ -3432,3 +3432,60 @@ the agreement it was obtained under.
 
 **How to apply:** `scoutlens-jtt.25` ships the logo, the contract row, the
 licence section and the tests in one pull request to `main`.
+
+---
+
+## D079 — 2026-12-02 — The public name becomes Player Fingerprints, a case study in evaluation
+
+**Decision:** the project is published as **Player Fingerprints**, with the
+descriptor **A case study in evaluation**, replacing Yumusarái Labs and its
+"Player Fingerprint Lab" descriptor. The `/lab/` route keeps its URL and is
+labelled **Explorer**. As in `D058`, this is a display change: every technical
+identifier stays `scoutlens`. (`scoutlens-rdz.31`)
+
+**Why.** The owner's review on 2026-12-02: "in the end it is more of a case
+study than a lab, so the name does not make sense." The project answers one
+frozen question with baselines, a control that narrowed the claim, an external
+replication and a published null. "Labs" promised a studio of ongoing
+experiments, and "Lab" promised a tool to experiment with. A visitor also met
+three names for one thing: the `scoutlens` URL, the Yumusarái Labs brand and the
+Player Fingerprint Lab product. The project now leads the owner's portfolio,
+where the owner's own name is the brand, so the project takes a descriptive
+name. "ScoutLens" was not reinstated: "scout" suggests recruitment, which the
+project explicitly does not claim. The rename lands before the LinkedIn post
+that announces the launch (`scoutlens-rdz.18`), so the post carries the final
+name.
+
+1. **The identity.** Wordmark "Player Fingerprints", monogram `PF`, descriptor
+   "A case study in evaluation" under the wordmark and as the landing eyebrow,
+   title default "Player Fingerprints — a case study in evaluation", title
+   template "%s — Player Fingerprints". `docs/public-identity-contract.md` §1
+   and §3.4 freeze the strings.
+2. **The explorer.** The `/lab/` nav label and page title become "Explorer",
+   and display copy that said "the Lab" or "the Fingerprint Lab" says "the
+   explorer". The URL, file names, CSS classes and test names keep `lab`:
+   they are identifiers, like `scoutlens`. This amends the navigation labels
+   frozen in `docs/public-experience-narrative.md` §6.1 (and `D075`).
+3. **The thesis.** `D066`'s rule is unchanged: the thesis renders verbatim with
+   the display name substituted for "ScoutLens", now "Player Fingerprints".
+4. **What does not move.** No URL, package, schema, artifact, dataset pin,
+   number, caveat, claim or ordering changes. The provenance note that still
+   says "ScoutLens" stays, for the reason `D058` gives. The retired name
+   appears nowhere on the site, which an end-to-end test checks.
+5. **Media.** The committed stills and the walkthrough show the retired
+   wordmark. They are re-captured from the renamed deployment by
+   `scoutlens-jtt.27`, which this change blocks; until then their alt text
+   keeps describing what they show.
+6. **Not files.** The repository description names Yumusarái Labs. It is the
+   owner's to word (contract §3.3): the executor proposes text and applies
+   only what the owner chooses.
+
+**Trade-off.** "Player Fingerprints" is a descriptive phrase, not a
+distinctive mark, and nobody checked it for collisions, domains or
+trademarks. The site and the portfolio don't need a mark, and a clear name
+serves a reader better than a memorable one that needs a translation note.
+Yumusarái is left free for any later umbrella the owner wants.
+
+**How to apply:** `scoutlens-rdz.31` changes the display strings, the
+contracts, the documents and the tests in one pull request to `main`;
+`scoutlens-jtt.27` follows the deploy.

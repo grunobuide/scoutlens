@@ -1,23 +1,25 @@
-# Yumusarái Labs — case study
+# Player Fingerprints — a case study in evaluation
 
 **Live: [grunobuide.github.io/scoutlens](https://grunobuide.github.io/scoutlens/)**
 · [Source](https://github.com/grunobuide/scoutlens)
 · [How it works](https://grunobuide.github.io/scoutlens/science/)
 · [Architecture](architecture.md) · [Decisions](decisions-log.md) · [Licences](../DATA_LICENSES.md)
 
-> **On the two names.** The published name is Yumusarái Labs. Every technical
+> **On the names.** The published name is Player Fingerprints. It was
+> published as Yumusarái Labs until `D079` renamed it for what it is: a case
+> study, not a lab. Every technical
 > identifier — repository, package, imports, URLs, environment variables,
 > artifact contract, dataset pins, release tags — is still `scoutlens`, and
 > stays that way: renaming one would break a published link, a pinned digest or
 > a reproduction command below. Frozen in
-> [`public-identity-contract.md`](public-identity-contract.md) (`D058`).
+> [`public-identity-contract.md`](public-identity-contract.md) (`D058`, `D079`).
 
 ---
 
 ## The short version
 
 > On the pitch, a player's actions leave a stable statistical fingerprint;
-> Yumusarái Labs shows that fingerprint can find that same player again across
+> Player Fingerprints shows that fingerprint can find that same player again across
 > two halves of one season — and shows the limits of that evidence rather than
 > hiding them.
 >
@@ -31,7 +33,7 @@ the opening of the narrative's
 [spoken explanation](public-experience-narrative.md#3-the-30-second-explanation)
 (§3), which `/science` renders as its orientation.
 
-**The question.** Yumusarái Labs asks one question: can a player's statistical
+**The question.** Player Fingerprints asks one question: can a player's statistical
 profile identify them? We take public football event data from the 2017/18
 season, split every player's play time into two chronological halves, and test
 whether 32 simple measurements of how they act can find that same player again

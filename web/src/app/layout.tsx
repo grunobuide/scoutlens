@@ -70,12 +70,12 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Yumusarái Labs — Player Fingerprints",
-    template: "%s — Yumusarái Labs",
+    default: "Player Fingerprints — a case study in evaluation",
+    template: "%s — Player Fingerprints",
   },
   description:
     "An evidence-first exploration of stable statistical fingerprints in football event data.",
-  applicationName: "Yumusarái Labs",
+  applicationName: "Player Fingerprints",
   keywords: ["football analytics", "data science", "player fingerprints", "reproducible research"],
 };
 

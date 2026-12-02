@@ -594,7 +594,7 @@ const QUANTITY_EXPLANATIONS = {
     scale_direction:
       "From 0 to 100. High and low are both descriptive; neither end is better, and an average can hide measurements that pull apart.",
     interpretation_boundary:
-      "A summary drawn for reading, not a family score or a rating; the per-measurement values are in the Lab.",
+      "A summary drawn for reading, not a family score or a rating; the per-measurement values are in the explorer.",
     source_link: `${CONTRACT_V1}#feature-catalogjson`,
   },
   feature_weight: {
