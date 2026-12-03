@@ -50,6 +50,10 @@ the thesis and its boundary are rendered verbatim and adjacent (`D066`).
   project is one study, not a lab. The `/lab/` route's nav label and title are
   now "Explorer", and its URL is unchanged. Every technical identifier is still
   `scoutlens` (`D079`, `scoutlens-rdz.31`).
+- **The stills and the walkthrough in `docs/media/`** are re-captured from the
+  renamed deployment. The walkthrough opens on the shared boundary sentence
+  (`D066`) and calls `/lab/` the explorer; no scene was added
+  (`scoutlens-jtt.27`).
 - **The landing** opens with a question-led h1 whose count is the feature
   catalogue's length, read at build time. A facts strip and "The idea in 30
   seconds" follow the hero, the fingerprint preview draws each family as an

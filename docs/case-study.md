@@ -62,7 +62,7 @@ public site is a design target, not claimed as met: the one timed reader took
 
 ### What it looks like
 
-![The Fingerprint Lab at desktop width. The header shows a circular YL monogram beside the wordmark "Yumusarái Labs". A badge row reads "Historical reproducible benchmark", "2017/18", "CC BY 4.0" and the dataset version wyscout-2017-18-v2-332766e3a822. The heading says "Compare one player with himself." A highlighted note reads: "This is a statistical fingerprint—not a quality score, style proof, recruitment ranking, or automated verdict."](media/lab-desktop.png)
+![The explorer at desktop width. The header shows a circular PF monogram beside the wordmark "Player Fingerprints" and the descriptor "A case study in evaluation". A badge row includes "Historical reproducible benchmark", "Wyscout / Pappalardo", "2017/18", "CC BY 4.0" and the dataset version wyscout-2017-18-v2-332766e3a822. The heading says "Compare one player with himself." Under the thesis, in bold: "This is evidence of individual signal — not proof of playing style, not a recommendation, and not a prediction."](media/lab-desktop.png)
 
 The claim, and the evidence behind it, on one screen:
 
@@ -75,8 +75,8 @@ interval, and the representation that produced it is named on the card.
 Further stills, with alt text and the capture command, are in
 [`media/`](media/README.md) — including the mobile layout.
 
-The same profile in motion: a **76-second captioned walkthrough**,
-[`media/lab-walkthrough.webm`](media/lab-walkthrough.webm), from the Lab's
+The same profile in motion: a **77-second captioned walkthrough**,
+[`media/lab-walkthrough.webm`](media/lab-walkthrough.webm), from the explorer's
 opening statement through the identity challenge, the retrieval result and its
 interval, the fingerprint, the caveats and the nearest neighbors. Its captions are text in the repository,
 [`media/lab-walkthrough.vtt`](media/lab-walkthrough.vtt). It is illustration

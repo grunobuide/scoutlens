@@ -213,12 +213,15 @@ substitution plus "the Lab" becoming "the explorer", and nothing else.
 class, component and test names that say `lab` (they are identifiers, like
 `scoutlens`); the committed stills and the walkthrough, and the captions in
 `web/scripts/capture-demo.mjs` bound to it, which `scoutlens-jtt.27`
-re-captures from the renamed deployment; `docs/redesign/**`, the working record
+re-captured from the renamed deployment instead of editing them;
+`docs/redesign/**`, the working record
 of a finished redesign; and every decision, closed bead and acceptance record.
 
-**The surfaces that are not files (§3.3).** The repository description still
-names Yumusarái Labs. It is the owner's to word: `scoutlens-rdz.31` proposes
-text and applies only what the owner chooses.
+**The surfaces that are not files (§3.3).** The owner worded the repository
+description on 2026-12-02, and it was applied with `gh repo edit`: "Player
+Fingerprints: a case study in evaluation. Can a player's event data recognise
+them across one season? Simple baselines, a confound found and corrected, an
+external replication and a published null." The homepage field is unchanged.
 
 ---
 

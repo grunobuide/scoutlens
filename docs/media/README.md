@@ -24,39 +24,38 @@ The captioned video beside the stills has its own script and provenance; see
 
 | | |
 |---|---|
-| Source commit | `d79e3362c9e9424ec1412a2661e66a6d389e1b0e` — read from the served page, not inferred (`scoutlens-uze.20`) |
-| Deployed by | `deploy` run [36475145629](https://github.com/grunobuide/scoutlens/actions/runs/36475145629), 2026-09-28, smoke 10/10 |
-| Captured from | <https://grunobuide.github.io/scoutlens/> |
-| Command | `node scripts/capture-media.mjs https://grunobuide.github.io/scoutlens/` |
+| Source commit | `dfcdd51504d823ea15e5127a793f65d0bc57ee3c` — read from the served page, not inferred (`scoutlens-uze.20`) |
+| Deployed by | `deploy` run [46992547393](https://github.com/grunobuide/scoutlens/actions/runs/46992547393), 2026-12-02, smoke 11/11 |
+| Captured from | <https://grunobuide.github.io/scoutlens/>, 2026-12-03 (`scoutlens-jtt.27`) |
+| Command | `node scripts/capture-media.mjs` (production is the default) |
 | Profile | `wy-8287-c-795` (L. Modrić, Spanish first division, 2017/18) |
 | Desktop | 1280×900 at `deviceScaleFactor: 2`; the retrieval shot uses 1280×1000 |
 | Mobile | Playwright's `iPhone 13` device profile |
 
 ```
-68237814b27eab04ceb455d3178122608024cb6dfad272c7332c7ef2b3050234  lab-desktop.png
-9f0384b0658457ce3a2da088672f56dbeb5c6260d354419741b3dd0dc36f45f9  lab-evidence-desktop.png
-eee62b579fbbc2f3a979ce659ff6c086467dd8bef988538155df481b567a5c14  lab-retrieval-desktop.png
-0d21c9235206f4da346b9a1ea56ad8dd8860ec80edd908f98727050c7f68b3ef  science-desktop.png
-386947bf7ce30cc97d60be27014a22e17525193310dbca7fb64bee46e5ba0eda  lab-mobile.png
+76767214726ff93b30731d826eeae29b1d67b5d48c324bd88ec7d78b25bbfd45  lab-desktop.png
+3dc33aa41a23550618e8f9a3cb74f0948571d1dd1b50a542d5971bab3e8126ce  lab-evidence-desktop.png
+0d56cbb980925f274a04784ff331293b8d16515a0056c7b46f08e7a5c20d0772  lab-retrieval-desktop.png
+c91e96b31e4eceeca503f386152987f02a41c26f95b29b8d6024629176ec86b4  science-desktop.png
+a7515b5995a3aeb6059995794be33576aba858b4a2162b49be467717f2e3a98f  lab-mobile.png
 ```
 
-**Four of these five are byte-identical to the previous capture.** Only
-`science-desktop.png` moved, because only `/science` changed between the two
-deployments. Unchanged digests here are evidence, not a failed capture: the
-determinism claim above says re-runs differ only when the site does, and this is
-that claim being checked rather than asserted.
+**All five changed in this capture, and a second run reproduced them.** The
+redesign (`scoutlens-rdz.18`) restyled every frame, and the rename (`D079`)
+changed the header that three of them show. Run twice against the same
+deployment, the command wrote the same five digests both times, so the
+determinism claim above is checked here, not only asserted.
 
-The same held for the rename capture before it, where the two shots scrolled
-past the site header came back identical because the wordmark was not in frame —
-and again on 2026-10-06 (`scoutlens-jtt.24`), when all five were re-captured
-against deploy `50c721f` and every digest above came back unchanged: none of the
-stills frames the drawer, the neighbor cards' contributions or the challenge's
-reveal, the three surfaces that changed.
+Earlier captures checked it from the other side. On 2026-09-28 four of the five
+came back byte-identical, because only `/science` had changed between the two
+deployments. On 2026-10-06 (`scoutlens-jtt.24`) all five did, because none of
+the stills frames the drawer, the neighbor cards' contributions or the
+challenge's reveal, the three surfaces that changed then.
 
 ## Walkthrough
 
-`lab-walkthrough.webm` is a 76-second captioned walkthrough of the Fingerprint
-Lab; `lab-walkthrough.vtt` is its caption track (`scoutlens-jtt.20`). Both are
+`lab-walkthrough.webm` is a 77-second captioned walkthrough of the explorer
+(`/lab/`); `lab-walkthrough.vtt` is its caption track (`scoutlens-jtt.20`). Both are
 written by `web/scripts/capture-demo.mjs`, from the deployed site:
 
 ```bash
@@ -68,13 +67,13 @@ It needs the Chromium and the ffmpeg build Playwright installs together
 (`pnpm exec playwright install chromium`). `FFMPEG=<path>` selects another
 ffmpeg, which encodes the same frames but not necessarily the same bytes.
 
-One profile, on one page: from the Lab's opening statement, through its identity
+One profile, on one page: from the explorer's opening statement, through its identity
 challenge, and on into the explorer below it. The cue identifiers in the caption
 file are the scene names:
 
 | Cue | Shows | On screen |
 |---|---|---|
-| `boundary` | caveat | The Lab's opening statement of what the fingerprint is not |
+| `boundary` | caveat | The explorer's heading, the thesis and the boundary sentence under it (`D066`) |
 | `question` | caveat | The identity challenge's question, and its not-proof-of-style caveat |
 | `query` | fingerprint | Period A's fingerprint, the name withheld |
 | `reveal` | retrieval | The rank among eligible second-half profiles, beside the role-and-minutes control |
@@ -121,20 +120,20 @@ under 10 px. A wider embed only enlarges it.
 
 | | |
 |---|---|
-| Source commit | `50c721f24556a9b16c9b45b0d412ae11b080b089` — read from the served page by the script, and written into the caption file's header |
-| Deployed by | `deploy` run [37376765957](https://github.com/grunobuide/scoutlens/actions/runs/37376765957), 2026-10-05, smoke 10/10 |
-| Captured from | <https://grunobuide.github.io/scoutlens/>, 2026-10-06 (`scoutlens-jtt.24`; first captured from `a79868f` on 2026-10-05) |
+| Source commit | `dfcdd51504d823ea15e5127a793f65d0bc57ee3c` — read from the served page by the script, and written into the caption file's header |
+| Deployed by | `deploy` run [46992547393](https://github.com/grunobuide/scoutlens/actions/runs/46992547393), 2026-12-02, smoke 11/11 |
+| Captured from | <https://grunobuide.github.io/scoutlens/>, 2026-12-03 (`scoutlens-jtt.27`; first captured from `a79868f` on 2026-10-05, then from `50c721f` on 2026-10-06 by `scoutlens-jtt.24`) |
 | Command | `node scripts/capture-demo.mjs` |
 | Profile | `wy-8287-c-795` (L. Modrić, Spanish first division, 2017/18) |
 | Frame | 800×540 CSS px at `deviceScaleFactor: 2` = 1600×1080, 25 fps, VP8 in WebM, no audio |
-| Length | 75.72 s probed back from the encoded file, not taken from the plan; 1,893 frames as written to the encoder |
+| Length | 76.60 s probed back from the encoded file, not taken from the plan; 1,915 frames as written to the encoder |
 | Browser | Chromium 151.0.7922.34 (`@playwright/test` 1.62.0), Windows 11 |
 | Encoder | ffmpeg `n7.0.1-playwright-build-1011`, single-threaded, bit-exact, input metadata dropped |
-| Size | 3.7 MiB |
+| Size | 3.8 MiB |
 
 ```
-f7e08e7d306ed51e5f529cc7782da64faf7dc4054e878acf90fa6c100e43ac04  lab-walkthrough.webm
-6634e9821be1e53075dbf15fcaf6cfe92686580a5a4de6bc9d9d1ecb088c6801  lab-walkthrough.vtt
+a0f2589e8b97be84c1bfacdc1d518c5d35dac8b605a2ab1adeefa7c4a12d84ec  lab-walkthrough.webm
+218e51a40b6627a56e665d9e9f3b786080ae9d3f8578aefb301dfe74a24ea23e  lab-walkthrough.vtt
 ```
 
 **The video is byte-identical across runs — on the same toolchain.** Every pair
@@ -151,12 +150,16 @@ So a re-capture on the same toolchain against an unchanged site stores nothing
 new in git; a site change, or a capture on a different toolchain, adds a blob of
 about this size.
 
-**Why it is in the repository and not a release asset.** 3.7 MiB, against a
-packed repository of about 19 MiB. The bead allowed a release asset if size
-forbade a commit; nothing does yet, and keeping the video next to its caption
-file keeps the pair reviewable in one place. If re-captures ever push this
-directory's history past roughly 15 MiB, move the video to a release asset and
-keep the caption file here.
+**Why it is in the repository and not a release asset.** It is 3.8 MiB. The
+bead allowed a release asset if size forbade a commit; nothing did, and keeping
+the video next to its caption file keeps the pair reviewable in one place. If
+re-captures ever push this directory's history past roughly 15 MiB, move the
+video to a release asset and keep the caption file here.
+
+**This re-capture reaches that line.** With three walkthroughs and every version
+of the stills, the blobs ever committed under `docs/media/` now total 15.0 MiB
+(2026-12-03). The next re-capture moves the video to a release asset rather
+than committing a fourth one.
 
 ### Embedding
 
@@ -180,8 +183,8 @@ longer the one these digests describe.
   `D063` keeps it for this dataset only and makes the next re-export reword it
   (`scoutlens-jtt.23`).
 
-Two more were in frame in the first capture and are fixed in this one, which is
-why it was re-captured: the `comparison` drawer called the weighted score a
+Two more were in frame in the first capture and were fixed by the second, which
+is why it was re-captured: the `comparison` drawer called the weighted score a
 cosine and printed unweighted audit numbers under it (`scoutlens-uze.25`,
 `D062`) and now reads "Where the similarity score comes from" with rows that add
 up to the score; the `reveal` frame printed the candidate count as 1257
@@ -199,24 +202,30 @@ reader, not more.
 
 ### `lab-desktop.png`
 
-> The Fingerprint Lab at desktop width. The header shows a circular `YL`
-> monogram beside the wordmark "Yumusarái Labs", with navigation links Overview,
-> Fingerprint Lab and How it works. A badge row reads "Historical reproducible
-> benchmark", "2017/18", "CC BY 4.0" and the dataset version
+> The explorer at desktop width. The header shows a circular `PF` monogram
+> beside the wordmark "Player Fingerprints", with the descriptor "A case study
+> in evaluation" under it, and navigation links Overview, Explorer, How it works
+> and Case study. A badge row reads "Historical reproducible benchmark",
+> "Wyscout / Pappalardo", "2017/18", "5 domestic competitions: England, France,
+> Germany, Italy, Spain", "players with at least 450 minutes in each half",
+> "CC BY 4.0", "aggregates only, no raw rows" and the dataset version
 > `wyscout-2017-18-v2-332766e3a822`. Above the heading, an eyebrow reads
 > "Interactive evidence surface"; the heading says "Compare one player with
-> himself." A highlighted note reads: "This is a statistical fingerprint—not a
-> quality score, style proof, recruitment ranking, or automated verdict."
+> himself." A lede and the thesis follow, then, in bold beside a rule: "This is
+> evidence of individual signal — not proof of playing style, not a
+> recommendation, and not a prediction." The top of a "Supported claim" card
+> is cut off at the bottom edge.
 
 ### `lab-evidence-desktop.png`
 
 > The selected profile panel for L. Modrić, Midfielder, Spanish first division,
-> 2017/18, with a "Share this profile" button. Below it, two chronological
-> periods: Period A, 18 Aug 2017 to 19 Jan 2018, 1,140 minutes across 14 matches
-> at Real Madrid; Period B, 20 Jan 2018 to 20 May 2018, 835 minutes across 12
-> matches at Real Madrid. Above the panel, a searchable catalogue of player cards
-> — A. Blin, A. Candreva, A. Caracciolo, A. Carrillo, A. Cerci, A. Christensen —
-> each with role and competition, and a "Show 18 more" button.
+> 2017/18, on a dark band headed "Selected player × competition", with a "Share
+> this profile" button. Below it, two chronological periods: Period A, 18 Aug
+> 2017 to 19 Jan 2018, 1,140 minutes across 14 matches at Real Madrid; Period B,
+> 20 Jan 2018 to 20 May 2018, 835 minutes across 12 matches at Real Madrid.
+> Above the panel, the last rows of a searchable catalogue of player cards —
+> A. Blin, A. Candreva, A. Caracciolo, A. Carrillo, A. Cerci, A. Christensen —
+> each with role, competition and team, and a "Show 18 more" button.
 
 ### `lab-retrieval-desktop.png`
 
@@ -232,18 +241,20 @@ reader, not more.
 
 ### `science-desktop.png`
 
-> The "How it works" page at desktop width, with the same header wordmark and the
-> same badge row. The heading reads "The science is the sequence, not one
-> headline number." The introduction explains that the question and split were
-> frozen first, and closes in bold: "This is evidence of individual signal — not
-> proof of playing style, not a recommendation, and not a prediction."
+> The "How it works" page at desktop width, with the same header and the same
+> badge row. The heading reads "The science is the sequence, not one headline
+> number." The lede says the question and split were frozen first, and that
+> each harder test then narrowed the interpretation. Below it, a paragraph opens
+> "Player Fingerprints asks one question: can a player's statistical profile
+> identify them?", and the thesis sits at the bottom edge.
 
 ### `lab-mobile.png`
 
-> The Fingerprint Lab on a phone-width viewport. The `YL` monogram and the
-> "Yumusarái Labs" wordmark sit on their own row above the navigation, and the
-> badge row wraps onto two lines. The same heading, lede and fingerprint caveat
-> appear in a single column.
+> The explorer on a phone-width viewport. The `PF` monogram sits beside the
+> "Player Fingerprints" wordmark and its descriptor, and the four navigation
+> links wrap onto two rows below them. The badge row wraps over six lines. The
+> eyebrow, the heading "Compare one player with himself." and the start of the
+> lede follow in a single column.
 
 ## What is not here
 
