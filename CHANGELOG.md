@@ -42,6 +42,11 @@ the thesis and its boundary are rendered verbatim and adjacent (`D066`).
   and requires, clause by clause, and what the project does about each. The
   file was linked as the whole data boundary but named only the Wyscout
   dataset (`scoutlens-jtt.25`).
+- **A link preview.** Every route publishes Open Graph and Twitter card tags
+  with its own title and description, one 1200×627 card captured from the
+  deployed landing (the question, the boundary sentence and the one real
+  example), and a site icon. Before this, a shared link showed no image, or
+  StatsBomb's logo (`D080`, `scoutlens-rdz.32`).
 
 ### Changed
 

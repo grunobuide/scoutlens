@@ -77,6 +77,25 @@ export const metadata: Metadata = {
     "An evidence-first exploration of stable statistical fingerprints in football event data.",
   applicationName: "Player Fingerprints",
   keywords: ["football analytics", "data science", "player fingerprints", "reproducible research"],
+  // D080: the link preview. A preview needs absolute URLs, and the published
+  // site is the only place they can point, so this names production's origin
+  // even in a local or test build. The origin alone: the image URL Next
+  // generates already starts with the base path (`/scoutlens/` in the deploy
+  // build), and a base path here as well would be joined twice. Each route's
+  // own title and description become its og:title and og:description, because
+  // Next copies them into any openGraph object that leaves those two out. The
+  // image and the icon are the metadata file conventions beside this file
+  // (`opengraph-image.png`, `icon.png`), captured from the deployed site by
+  // `scripts/capture-share-card.mjs`.
+  metadataBase: new URL("https://grunobuide.github.io"),
+  openGraph: {
+    type: "website",
+    siteName: "Player Fingerprints",
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

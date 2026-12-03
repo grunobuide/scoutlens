@@ -23,6 +23,7 @@ line stops the task.
 | Path | Level | Reviewer / owning workstream | Notes |
 |---|---|---|---|
 | `web/src/app/layout.tsx` | Allowed | — | Shell markup and metadata. Font pinning is Conditional (payload budget). |
+| `web/src/app/opengraph-image.png`, `opengraph-image.alt.txt`, `icon.png` | **Conditional** | Bead author | The link preview card, its alt text and the site icon (`D080`). Written only by `web/scripts/capture-share-card.mjs` from the deployed site, never drawn or edited by hand. Re-capture in the pull request after a deploy that changes the landing hero or the header; `web/tests/link-preview.test.ts` fails when the h1 or the boundary sentence no longer matches. |
 | `web/src/app/page.tsx` | Allowed | — | Landing composition. Copy strings are **Conditional** — see §2. |
 | `web/src/app/science/page.tsx` | Allowed | — | Same. |
 | `web/src/app/lab/page.tsx` | Allowed | — | Server component. Its data loading is Conditional. |
@@ -44,7 +45,7 @@ line stops the task.
 | `web/src/content/**` | **Conditional** | `scoutlens-9a3` (narrative) | Formatting and typing helpers only, and only when the bead names the file. Changing what a number means, its unit, its rounding or its label is Denied. Narrative-owned text lives here: `narrative.ts` (thesis and boundary, `D066`), `provenance.ts` (provider names and the chip's wording, `D067`/`D069`), `evidence-explanations.ts` (every metric and quantity explanation). |
 | `web/package.json`, `pnpm-lock.yaml`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.ts`, `playwright.config.ts` | **Conditional** | Bead author | A new dependency requires the bead to state weight and the rejected alternative. |
 | `web/quality-budgets.json`, `lighthouserc.json` | **Conditional** | `scoutlens-uze` | Values may only move **down** (stricter). Loosening a threshold is Denied. |
-| `web/scripts/**` | **Conditional** | `scoutlens-uze` | Release fixture and budget tooling. `scoutlens-uze.8` is a named exception. So are, for `check-static-output.mjs` only (`D075`): `scoutlens-rdz.8` for the landing h1's expectation, in the pull request that changes the h1, and `scoutlens-rdz.13` and `scoutlens-rdz.15` for `/case-study/` in the route list and its expectations. |
+| `web/scripts/**` | **Conditional** | `scoutlens-uze` | Release fixture and budget tooling. `scoutlens-uze.8` is a named exception. So are, for `check-static-output.mjs` only (`D075`): `scoutlens-rdz.8` for the landing h1's expectation, in the pull request that changes the h1, and `scoutlens-rdz.13` and `scoutlens-rdz.15` for `/case-study/` in the route list and its expectations. `capture-share-card.mjs` belongs to the link preview (`D080`, `scoutlens-rdz.32`). |
 | `web/src/contracts/showcase-repository.ts` | **Conditional** | `scoutlens-jtt` | Fetch/validation boundary. Fail-closed behaviour may not be weakened. |
 | `web/src/contracts/generated/**` | **Denied** | — | Generated. Regenerate via `pnpm contracts:generate`, never hand-edit. |
 | `src/scoutlens/**` | **Denied** | `scoutlens-jtt` | Python pipeline. |

@@ -3489,3 +3489,45 @@ Yumusarái is left free for any later umbrella the owner wants.
 **How to apply:** `scoutlens-rdz.31` changes the display strings, the
 contracts, the documents and the tests in one pull request to `main`;
 `scoutlens-jtt.27` follows the deploy.
+
+## D080 — 2026-12-03 — The site gets a link preview, captured from the landing
+
+**Decision:** every route publishes Open Graph and Twitter card tags, with one
+preview image and one site icon, so a link to the site, above all the LinkedIn
+post's link to `/case-study/` (`scoutlens-rdz.18`), shows a card rather than a
+bare URL. Owner decision of 2026-12-03 (`scoutlens-rdz.32`).
+
+**Why:** the live site had no Open Graph tags and no icon. LinkedIn builds a
+link's card from those tags; without them it falls back to whatever image the
+page holds, and the only image on `/case-study/` is StatsBomb's logo, which
+would have made the announcement look like StatsBomb's.
+
+1. **The tags.** `layout.tsx` sets `metadataBase` to the production origin
+   and an `openGraph` object without a title or description, so Next copies
+   each route's own title and description into its `og:` and `twitter:` tags.
+   No per-route copy is written for the preview. No `og:url` or canonical is
+   set: a preview needs neither, and each would have to be right per route.
+2. **The image is a capture, not a design.** `web/scripts/capture-share-card.mjs`
+   hides everything on the deployed landing except the wordmark, the
+   question, the boundary sentence and the one real example, and screenshots
+   that at 1200×627. Every word and number on the card is the page's own, and
+   the alt text is read from the same elements. The icon is the header's `PF`
+   monogram, at 180×180.
+3. **The boundary travels with the question.** The narrative (§2) asks for the
+   boundary sentence in the same reading context wherever the project is summed
+   up in one line, Open Graph included, so the card keeps it under the
+   question. The example keeps its selection note, because rank 1 is one
+   chosen player and not the typical result.
+4. **Staleness is tested.** `web/tests/link-preview.test.ts` fails when the
+   landing h1 or `BOUNDARY` no longer matches the card's alt text, which forces
+   a re-capture after the deploy that changed them. The files are Conditional
+   in the frontend contract and written only by the script.
+
+**Trade-off.** One card for every route: `/case-study/` previews with the
+landing's question rather than its own h1. A per-route card would need a
+capture per route and a test per card, for a preview most readers see once.
+The route's own title and description still name it.
+
+**How to apply:** re-run `node scripts/capture-share-card.mjs` from `web/`
+after a deploy that changes the landing hero or the header, and commit the
+three files it writes.
