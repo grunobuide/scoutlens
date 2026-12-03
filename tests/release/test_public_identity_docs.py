@@ -30,12 +30,6 @@ RETIRED = "ScoutLens"
 #: The display name D079 retired. The documents may name it only as history.
 RETIRED_LABS = "Yumusar"
 
-#: The wordmark the committed stills actually show. They were captured from the
-#: Yumusarái Labs deployment; `scoutlens-jtt.27` re-captures them from the
-#: renamed one and sets this back to `BRAND`. Until then the alt text must keep
-#: describing what the images show, not what the site now says.
-MEDIA_WORDMARK = "Yumusarái Labs"
-
 README = REPO_ROOT / "README.md"
 CASE_STUDY = REPO_ROOT / "docs" / "case-study.md"
 MEDIA_NOTE = REPO_ROOT / "docs" / "media" / "README.md"
@@ -86,10 +80,9 @@ def test_the_retired_name_appears_only_as_history(readme: str, case_study: str) 
     out it changed, so the documents may say so, but only in a sentence that
     cites the decision. Anywhere else it would be a stale wordmark."""
     for name, text in (("README", readme), ("case study", case_study)):
-        # Image alt text describes the image, and the committed stills still
-        # show the retired wordmark until `scoutlens-jtt.27` re-captures them.
-        prose = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
-        for sentence in re.split(r"(?<=[.!?]) ", " ".join(prose.split())):
+        # Image alt text is checked too: since `scoutlens-jtt.27` re-captured
+        # the stills from the renamed deployment, no image shows the old name.
+        for sentence in re.split(r"(?<=[.!?]) ", " ".join(text.split())):
             if RETIRED_LABS in sentence:
                 assert "D079" in sentence, f"{name} names the retired brand outside its history: {sentence!r}"
 
@@ -271,10 +264,12 @@ def test_the_alt_text_describes_the_current_wordmark(media_note: str) -> None:
     """The failure this bead exists to prevent: media showing an obsolete brand.
 
     Alt text is the only machine-checkable description of what an image shows,
-    so it is where a stale screenshot becomes detectable. `MEDIA_WORDMARK` is
-    the brand the committed captures show (see its comment).
+    so it is where a stale screenshot becomes detectable. `scoutlens-jtt.27`
+    re-captured every still from the renamed deployment, so the alt text names
+    the brand and never the retired name.
     """
-    assert MEDIA_WORDMARK in media_note
+    assert BRAND in media_note
+    assert RETIRED_LABS not in media_note
     flat = " ".join(media_note.split())
     # The retired name may appear only where the note explains the exception.
     for sentence in re.split(r"(?<=[.!?]) ", flat):

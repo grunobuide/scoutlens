@@ -1,4 +1,4 @@
-// Capture the captioned Fingerprint Lab walkthrough from the deployed site.
+// Capture the captioned walkthrough of the explorer (`/lab/`) from the deployed site.
 //
 //   node scripts/capture-demo.mjs [baseUrl] [--out <dir>] [--frames <dir>]
 //
@@ -78,11 +78,16 @@ const SCENES = [
     id: "boundary",
     surfaces: ["caveat"],
     hold: 6000,
-    act: async ({ page }) => {
-      await page.goto(new URL(`lab/?player=${PROFILE}`, BASE).toString(), { waitUntil: "networkidle" });
+    act: async (film) => {
+      await film.page.goto(new URL(`lab/?player=${PROFILE}`, BASE).toString(), { waitUntil: "networkidle" });
+      // D066 put the shared boundary under the thesis, below the first frame.
+      // The page is seen as it opens, then brought up until the boundary and
+      // the heading share the frame.
+      await film.hold(600);
+      await film.glideTo(text(film.page, "This is evidence of individual signal"), 440);
     },
-    expect: ["Compare one player with himself.", "This is a statistical fingerprint"],
-    caption: "The Fingerprint Lab opens with its limit: a statistical fingerprint, not a rating or a recommendation.",
+    expect: ["Compare one player with himself.", "This is evidence of individual signal"],
+    caption: "The explorer opens with its limit: individual signal, not proof of style, a recommendation or a prediction.",
   },
   {
     id: "question",
@@ -145,7 +150,7 @@ const SCENES = [
       await film.glideTo(text(film.page, "Identity retrieval, one query at a time"));
     },
     expect: ["Identity retrieval, one query at a time", "Context-only control", "Available from 500 valid resamples"],
-    caption: "The Lab replays the stored result for every profile, beside a context-only control, each with its interval.",
+    caption: "The explorer replays the stored result for every profile, beside a context-only control, each with its interval.",
   },
   {
     id: "map",

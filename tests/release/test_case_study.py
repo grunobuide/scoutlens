@@ -96,7 +96,7 @@ STRUCTURAL = {
     "2.0.0", "1.0.0",  # contract versions, not measurements
     "2:53",     # the n=1 comprehension run, from D056
     # --- added by scoutlens-9a3.21, for the prose sweep ---
-    "76",       # the walkthrough's length in seconds, held to the container by test_media_walkthrough.py
+    "77",       # the walkthrough's length in seconds, held to the container by test_media_walkthrough.py
     "90",       # the 90-second first-understanding design target, not a result (D056)
 }
 
