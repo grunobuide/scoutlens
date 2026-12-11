@@ -65,11 +65,30 @@ function resolveActiveMajor(): ShowcaseMajor {
  * assets and the validating schema can never disagree. */
 export const ACTIVE_SHOWCASE_MAJOR: ShowcaseMajor = resolveActiveMajor();
 
+/** Where a major's assets sit inside the export, from its root. This is also
+ * their place under `public/`, which is how the build reads them from disk. It
+ * is not, on its own, a URL a browser can fetch: see `showcasePublicUrl`. */
 export function showcaseBaseUrl(major: ShowcaseMajor = ACTIVE_SHOWCASE_MAJOR): string {
   return `/showcase/v${major}/`;
 }
 
-const DEFAULT_BASE_URL = showcaseBaseUrl();
+/** The path the export is served under: "" at an origin root, `/scoutlens` on
+ * GitHub Pages. `next.config.ts` inlines it from `SCOUTLENS_BASE_PATH`. Read per
+ * call rather than captured at module load, so it is testable without
+ * reloading the module. */
+function siteBasePath(): string {
+  return (process.env.NEXT_PUBLIC_SCOUTLENS_BASE_PATH ?? "").replace(/\/+$/, "");
+}
+
+/** The URL a browser fetches a major's assets from (scoutlens-6yh).
+ *
+ * Next applies the base path to its own routes and assets but not to URLs this
+ * module builds, so a root-absolute `/showcase/v2/` asked the origin root for
+ * the data. On Pages that is another site's path, and every profile but the
+ * prerendered one failed to load. */
+export function showcasePublicUrl(major: ShowcaseMajor = ACTIVE_SHOWCASE_MAJOR): string {
+  return `${siteBasePath()}${showcaseBaseUrl(major)}`;
+}
 
 export type ShowcaseArtifact = ScoutLensShowcaseArtifacts100 | ScoutLensShowcaseArtifacts200;
 export type AnyManifest = Manifest | ManifestV2;
@@ -318,7 +337,7 @@ export class StaticShowcaseRepository implements ShowcaseRepository {
 
   constructor(
     private readonly fetchAsset: ShowcaseFetch = (input) => fetch(input),
-    baseUrl = DEFAULT_BASE_URL,
+    baseUrl = showcasePublicUrl(),
     major: ShowcaseMajor = ACTIVE_SHOWCASE_MAJOR,
   ) {
     this.baseUrl = `${baseUrl.replace(/\/+$/, "")}/`;
