@@ -928,9 +928,11 @@ export function FingerprintProfile({ catalog, profiles, profile, major, weighted
             {profile.identity.role} · {profile.identity.competition.name} · {profile.identity.season}
           </p>
         </div>
-        <a className="profile-permalink" href={profileHref(profile.profile_key)}>
+        {/* Link, not <a>: Next prefixes the Pages base path only on its own
+            links, and a bare /lab/ href 404s on GitHub Pages (scoutlens-6yh). */}
+        <Link className="profile-permalink" href={profileHref(profile.profile_key)}>
           Share this profile
-        </a>
+        </Link>
       </header>
 
       <div className="period-context-grid" aria-label="Chronological period contexts">
