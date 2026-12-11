@@ -22,6 +22,14 @@ const distDir =
 // `basePath` for a static export, so setting one is enough.
 const basePath = process.env.SCOUTLENS_BASE_PATH?.trim() || undefined;
 
+// The bundle needs the base path as well (scoutlens-6yh). Next prefixes its own
+// routes, links and assets, but never a URL the application builds itself, and
+// the Explorer fetches every profile but the prerendered one at runtime. On
+// Pages those requests went to the origin root and 404ed. Derived here, from the
+// one variable above, so the routes and the data can never disagree about where
+// the site lives.
+const publicEnv = { NEXT_PUBLIC_SCOUTLENS_BASE_PATH: basePath ?? "" };
+
 // SCOUTLENS_BUILD_ID names the commit a build came from (scoutlens-uze.20).
 //
 // Next generates a random 21-character build ID per build and embeds it in
@@ -46,6 +54,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   ...(distDir === undefined ? {} : { distDir }),
   ...(basePath === undefined ? {} : { basePath }),
+  env: publicEnv,
   images: {
     unoptimized: true,
   },

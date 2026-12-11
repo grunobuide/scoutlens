@@ -70,6 +70,15 @@ the thesis and its boundary are rendered verbatim and adjacent (`D066`).
   none planned, and the machine learning is offline, in the explorer's
   learned weights (`D077`, `scoutlens-rdz.28`).
 
+### Fixed
+
+- **The explorer loads every profile on GitHub Pages**, not only the
+  prerendered default. Choosing any other player asked the origin root for
+  `/showcase/v2/` instead of `/scoutlens/showcase/v2/` and failed with "The
+  selected data file could not be loaded", so no other player's comparison
+  could open. The provenance links to the manifest, research summary and
+  feature catalog had the same 404 (`scoutlens-6yh`).
+
 ### Known limitations
 
 - **The redesigned copy has had no blind read.** The reader test

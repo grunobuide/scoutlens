@@ -41,6 +41,8 @@ export const readPublicShowcaseAsset: ShowcaseFetch = async (input) => {
   }
 };
 
+// The build reads the assets from disk, so it addresses them by their place in
+// `public/`, never by the base-pathed URL a browser fetches (scoutlens-6yh).
 export function createServerShowcaseRepository(): StaticShowcaseRepository {
-  return new StaticShowcaseRepository(readPublicShowcaseAsset);
+  return new StaticShowcaseRepository(readPublicShowcaseAsset, publicUrlPrefix);
 }
