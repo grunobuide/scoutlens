@@ -77,7 +77,8 @@ the thesis and its boundary are rendered verbatim and adjacent (`D066`).
   `/showcase/v2/` instead of `/scoutlens/showcase/v2/` and failed with "The
   selected data file could not be loaded", so no other player's comparison
   could open. The provenance links to the manifest, research summary and
-  feature catalog had the same 404 (`scoutlens-6yh`).
+  feature catalog had the same 404, and so did the explorer's "Share this
+  profile" link, which pointed at `/lab/` outside the site (`scoutlens-6yh`).
 
 ### Known limitations
 
